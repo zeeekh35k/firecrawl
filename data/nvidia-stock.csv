@@ -1,0 +1,11 @@
+ticker,name,last,change_pct
+NVDA,NVIDIA,141.3,2.1
+AMD,AMD,158.2,1.7
+AVGO,Broadcom,232.1,1.2
+TSM,TSMC,198.0,0.9
+MU,Micron,112.4,1.1
+QCOM,Qualcomm,172.6,0.4
+INTC,Intel,22.8,-1.2
+ARM,Arm,138.9,2.4
+MRVL,Marvell,118.2,1.0
+SMCI,Super Micro,48.7,-2.1
