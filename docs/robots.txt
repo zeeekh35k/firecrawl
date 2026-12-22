@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://zeeekh35k.github.io/nvidia-stock/sitemap.xml
+Sitemap: https://zeeekh35k.github.io/skills/sitemap.xml

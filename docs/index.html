@@ -3,317 +3,350 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>nvidia stock — NVDA RSI(14), SMA20/50 &amp; drawdown analyzer CLI</title>
-<meta name="description" content="nvidia stock analyzer: open-source Python CLI that computes NVDA price change, RSI(14), SMA20/50, max drawdown and 30-day momentum from bundled OHLCV data. Works on any OHLCV CSV.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<title>skills — Skills for real engineers, straight from the .agents directory</title>
+<meta name="description" content="skills: a collection of engineer skills organized per the .agents directory convention — out-of-the-box, copy-paste ready, covering code, review, debug and release." />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<link rel="canonical" href="https://zeeekh35k.github.io/skills/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="skills — Skills for real engineers" />
+<meta property="og:description" content="skills: copy the .agents directory — an out-of-the-box collection of engineer skills, ready to use." />
+<meta property="og:url" content="https://zeeekh35k.github.io/skills/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "skills",
+  "description": "Skills for real engineers — straight from the .agents directory",
+  "url": "https://zeeekh35k.github.io/skills/",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "keywords": "skills",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "softwareVersion": "v3.2.0"
+}
+</script>
 <style>
-:root{--bg:#080b06;--panel:#0e130a;--panel2:#121a0c;--line:#223018;--ink:#eef5e6;--mut:#8b9b7d;--acc:#76b900;--acc2:#b6ff3b;--dn:#ff5f6d}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(700px 500px at 78% 8%,rgba(118,185,0,.16),transparent 65%),repeating-linear-gradient(135deg,rgba(118,185,0,.035) 0 2px,transparent 2px 14px)}
-a{color:inherit}
-.wrap{max-width:1160px;margin:0 auto;padding:0 26px;position:relative}
-nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
-.brand{font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:18px;text-decoration:none;letter-spacing:.04em}
-.brand i{color:var(--acc);font-style:normal}
-.nr{display:flex;gap:10px}
-.ic{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;transition:.2s;text-decoration:none}
-.ic:hover{border-color:var(--acc);color:var(--acc);box-shadow:0 0 22px rgba(118,185,0,.28)}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;padding:46px 0 40px}
-.badge{display:inline-flex;align-items:center;gap:9px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc2);border:1px solid var(--line);padding:6px 12px;background:rgba(118,185,0,.07)}
-.badge::before{content:"";width:7px;height:7px;background:var(--acc);box-shadow:0 0 10px var(--acc);border-radius:50%}
-h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(46px,7.2vw,86px);line-height:.96;letter-spacing:-.02em;margin:20px 0 16px;font-weight:700;text-transform:lowercase}
-h1 span{color:var(--acc);display:block;font-size:.42em;letter-spacing:.08em;margin-top:14px;text-transform:uppercase;font-weight:600}
-.lede{color:#b8c9a9;font-size:17.5px;max-width:540px;margin:0 0 28px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:13px 22px;background:var(--acc);color:#071000;font-weight:700;font-size:14px;text-decoration:none;border:1px solid var(--acc);font-family:'Chakra Petch',sans-serif;letter-spacing:.03em;transition:.2s}
-.btn:hover{background:var(--acc2);border-color:var(--acc2);box-shadow:0 0 30px rgba(118,185,0,.35)}
-.btn.g{background:transparent;color:var(--ink);border-color:var(--line)}
-.gpu{position:relative;border:1px solid var(--line);background:linear-gradient(160deg,var(--panel2),var(--panel));padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 60px rgba(118,185,0,.05)}
-.gpu::before,.gpu::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--acc)}
-.gpu::before{left:-1px;top:-1px;border-right:0;border-bottom:0}
-.gpu::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
-.gpuhead{display:flex;justify-content:space-between;align-items:baseline;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--mut);letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
-.gpuhead b{color:var(--acc2);font-size:13px}
-.gpu .price{font-family:'JetBrains Mono',monospace;font-size:clamp(38px,5vw,58px);font-weight:700;letter-spacing:-.03em;line-height:1}
-.gpu .up{color:var(--acc2);font-family:'JetBrains Mono',monospace;font-size:15px;margin-top:6px}
-.gpugrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:18px;border:1px solid var(--line)}
-.gpugrid div{background:var(--panel);padding:12px 14px}
-.gpugrid small{display:block;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--mut);text-transform:uppercase}
-.gpugrid b{font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--ink)}
-.term{margin-top:8px;background:#050803;border:1px solid var(--line);border-radius:2px;overflow:hidden}
-.tbar{display:flex;gap:8px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--mut)}
-.tbar i{width:8px;height:8px;border-radius:50%;background:#25351a;display:inline-block}
-.tbar span{margin-left:6px}
-pre{margin:0;padding:18px 22px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.85;overflow-x:auto;color:#d6e6c6}
-pre .p{color:var(--acc2)}pre .c{color:#586b4b}
-section{padding:64px 0}
-.sh{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:26px}
-.sh h2{font-family:'Chakra Petch',sans-serif;font-size:clamp(28px,3.6vw,40px);margin:0;letter-spacing:-.01em}
-.sh .n{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);letter-spacing:.16em}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.card{border:1px solid var(--line);background:var(--panel);padding:24px 22px;position:relative;transition:.25s}
-.card:hover{border-color:var(--acc);transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
-.card .bar{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc);letter-spacing:.14em;margin-bottom:14px}
-.card h3{font-family:'Chakra Petch',sans-serif;font-size:20px;margin:0 0 8px}
-.card p{color:var(--mut);font-size:14.5px;margin:0}
-.demo{border:1px solid var(--line);background:linear-gradient(180deg,var(--panel2),var(--panel));display:grid;grid-template-columns:1fr 1fr}
-.dleft{padding:26px;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center}
-.dright{padding:26px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:18px}
-.tab{cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--mut);font-family:'JetBrains Mono',monospace;font-size:11px;padding:7px 11px;transition:.2s}
-.tab:hover{color:var(--ink)}
-.tab.on{background:var(--acc);border-color:var(--acc);color:#071000;font-weight:700}
-.gauge{position:relative;width:min(300px,82vw);aspect-ratio:1}
-.gauge svg{width:100%;height:100%;transform:rotate(135deg)}
-.gauge .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.gauge .val{font-family:'JetBrains Mono',monospace;font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1}
-.gauge .lab{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-top:6px}
-.gauge .zone{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc2);margin-top:8px}
-.gnote{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--mut);text-align:center;margin-top:12px;max-width:340px;line-height:1.7}
-.dright h3{font-family:'Chakra Petch',sans-serif;margin:0 0 4px;font-size:20px}
-.dright .sub{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--mut);margin-bottom:18px}
-.metric{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:13px}
-.metric span{color:var(--mut)}
-.metric b{font-size:15px;color:var(--ink)}
-.metric b.hl{color:var(--acc2)}
-.peers{margin-top:18px}
-.peers .ptitle{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:var(--mut);text-transform:uppercase;margin-bottom:10px}
-.peer{display:grid;grid-template-columns:64px 1fr 82px 62px;gap:10px;align-items:center;padding:8px 6px;font-family:'JetBrains Mono',monospace;font-size:12.5px;cursor:pointer;border:1px solid transparent;transition:.18s}
-.peer:hover,.peer.sel{border-color:var(--line);background:rgba(118,185,0,.06)}
-.peer .tk{font-weight:700}
-.peer .pb{height:9px;background:#0a0f07;border:1px solid #1c2913}
-.peer .pb i{display:block;height:100%;background:linear-gradient(90deg,#3d6400,var(--acc2))}
-.peer .pb i.neg{background:linear-gradient(90deg,#7a1f2c,#ff5f6d)}
-.peer .px{text-align:right;color:#b9c9aa}
-.peer .pc{text-align:right;color:var(--acc2);font-weight:700}
-.peer .pc.neg{color:var(--dn)}
-.peerinfo{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--mut);margin-top:10px;min-height:18px}
-.dfoot{grid-column:1/-1;padding:13px 26px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--mut)}
-.markets p{color:#b8c9a9;font-size:16px;max-width:820px;margin:0}
-.mchips{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.mchips span{font-family:'JetBrains Mono',monospace;font-size:12px;border:1px solid var(--line);padding:8px 13px;background:var(--panel)}
-.faq details{border-top:1px solid var(--line);padding:18px 0}
-.faq details:last-child{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-family:'Chakra Petch',sans-serif;font-size:19px;font-weight:600}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"[+]";font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--acc)}
-.faq details[open] summary::after{content:"[–]"}
-.faq p{color:var(--mut);font-size:15px;margin:10px 0 0;max-width:800px}
-footer{padding:32px 0 46px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--mut);font-size:13px}
-footer code{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--acc2)}
-#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--acc2);color:#071000;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;padding:10px 18px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
-#toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:860px){.hero{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.demo{grid-template-columns:1fr}.dleft{border-right:0;border-bottom:1px solid var(--line)}}
+  :root{
+    --bg:#0b0f0a; --panel:#11160f; --panel2:#0e130d; --line:rgba(163,230,53,.18);
+    --txt:#eef5e6; --mut:#8d9c83; --lime:#a3e635; --grn:#4ade80; --amb:#fbbf24;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:radial-gradient(900px 500px at 12% -10%,rgba(163,230,53,.1),transparent 60%),var(--bg);color:var(--txt);font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .mono{font-family:'JetBrains Mono',monospace}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+  /* topbar */
+  nav{position:sticky;top:0;z-index:30;background:rgba(11,15,10,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+  .brand{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px;display:flex;align-items:center;gap:9px;color:#dcefc9}
+  .brand .lb{color:var(--lime)}
+  .socials{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .pill{font-size:12px;font-weight:600;padding:5px 11px;border-radius:6px;border:1px solid var(--line);background:rgba(163,230,53,.06);color:#d6e8c6;transition:.2s}
+  .pill:hover{border-color:var(--lime);color:#fff}
+  .icon-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:6px;border:1px solid var(--line);background:rgba(163,230,53,.06);color:#d6e8c6;cursor:pointer;transition:.2s}
+  .icon-btn:hover{border-color:var(--lime);color:#fff}
+  .icon-btn svg{width:14px;height:14px;fill:currentColor}
+  /* IDE frame */
+  .ide{display:grid;grid-template-columns:236px 1fr;margin-top:22px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel2);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .tree{background:#0c110b;border-right:1px solid var(--line);padding:14px 0;font-family:'JetBrains Mono',monospace;font-size:12px;display:flex;flex-direction:column;gap:2px}
+  .tree .th{padding:0 14px 10px;font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:#5f7057}
+  .tree a{display:flex;align-items:center;gap:7px;padding:6px 14px;color:#a8bb9c;border-left:2px solid transparent;transition:.15s;white-space:nowrap}
+  .tree a:hover{background:rgba(163,230,53,.06);color:#fff;border-left-color:var(--lime)}
+  .tree a.sub{padding-left:30px;font-size:11.5px}
+  .tree a .fic{color:#5f7057}
+  .tree .gap{height:8px}
+  .tree .tfoot{margin-top:auto;padding:14px 14px 0;border-top:1px solid var(--line);font-size:10px;color:#5f7057;line-height:1.9}
+  .editor{min-width:0;display:flex;flex-direction:column}
+  .tabs{display:flex;gap:0;border-bottom:1px solid var(--line);background:#0d120c;font-family:'JetBrains Mono',monospace;font-size:11px;overflow-x:auto}
+  .tabs span{padding:9px 16px;color:#6f8166;border-right:1px solid var(--line);white-space:nowrap}
+  .tabs span.on{color:var(--lime);background:var(--panel2);border-bottom:1px solid var(--panel2);margin-bottom:-1px}
+  .pane{padding:34px 36px 40px;min-width:0}
+  /* hero */
+  .crumb{font-family:'JetBrains Mono',monospace;font-size:11px;color:#6f8166;margin-bottom:16px}
+  .crumb b{color:var(--lime);font-weight:500}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.8px;color:#d8f0a8;border:1px solid rgba(163,230,53,.4);background:rgba(163,230,53,.08);padding:4px 10px;border-radius:5px}
+  h1{margin:14px 0 8px;font-family:'JetBrains Mono',monospace;font-size:56px;line-height:1;font-weight:700;letter-spacing:-2px;color:#f2fbe6}
+  h1 .kw{color:var(--lime)}
+  .sub{font-size:19px;font-weight:600;color:#d5e6c2;margin:10px 0 4px}
+  .desc{color:var(--mut);font-size:14px;margin:6px 0 8px;max-width:560px}
+  .fire{font-size:13px;color:#e4f79b;font-weight:600;margin:0 0 20px}
+  .cta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+  .btn{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:13px;padding:11px 18px;border-radius:8px;transition:.2s}
+  .btn-lime{background:var(--lime);color:#14210a;box-shadow:0 8px 24px rgba(163,230,53,.22)}
+  .btn-lime:hover{transform:translateY(-2px)}
+  .btn-line{border:1px solid var(--line);color:#d6e8c6;background:rgba(163,230,53,.04)}
+  .btn-line:hover{border-color:var(--lime)}
+  .term{border:1px solid var(--line);border-radius:10px;background:#080c07;overflow:hidden;max-width:620px}
+  .term-bar{display:flex;align-items:center;gap:6px;padding:8px 13px;border-bottom:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#5f7057}
+  .term-bar .d{width:8px;height:8px;border-radius:50%;background:#233520;display:inline-block}
+  .term-body{padding:12px 15px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.9;white-space:pre-wrap;color:#d5e6c2}
+  .term-body .c{color:var(--lime)}
+  .term-body .ok{color:#7be8a0}
+  .term-body .dim{color:#5f7057}
+  /* skill rows as What it does */
+  .sect{border-top:1px solid var(--line);padding:36px 0}
+  .kicker{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--lime);margin:0 0 6px}
+  h2{font-size:26px;letter-spacing:-.4px;margin:0 0 8px;font-weight:700}
+  .lead{color:var(--mut);font-size:13.5px;margin:0 0 20px;max-width:600px}
+  .filelist{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0a0f09}
+  .frow{display:grid;grid-template-columns:150px 1fr auto;gap:16px;align-items:center;padding:13px 16px;border-bottom:1px solid rgba(163,230,53,.1);transition:.15s}
+  .frow:last-child{border-bottom:0}
+  .frow:hover{background:rgba(163,230,53,.05)}
+  .frow .fname{font-family:'JetBrains Mono',monospace;font-size:12px;color:#e6f4d4;display:flex;align-items:center;gap:8px}
+  .frow .fname i{font-style:normal;color:var(--lime)}
+  .frow p{margin:0;color:var(--mut);font-size:13px}
+  .frow .ftag{font-family:'JetBrains Mono',monospace;font-size:10px;color:#b6d890;border:1px solid var(--line);padding:3px 8px;border-radius:4px;white-space:nowrap}
+  /* demo */
+  .demo-box{border:1px solid var(--line);border-radius:12px;background:#0a0f09;overflow:hidden}
+  .demo-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--line);background:#0c120b}
+  .search{flex:1;min-width:200px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:7px;background:#080c07;padding:8px 11px}
+  .search svg{width:13px;height:13px;stroke:#6f8166;fill:none;stroke-width:2;flex:0 0 auto}
+  .search input{flex:1;background:transparent;border:0;outline:0;color:#eef5e6;font:12.5px 'JetBrains Mono',monospace;min-width:0}
+  .search input::placeholder{color:#5f7057}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{font-family:'JetBrains Mono',monospace;font-size:11px;padding:6px 11px;border-radius:6px;border:1px solid var(--line);background:#080c07;color:#b7cbab;cursor:pointer;transition:.15s}
+  .chip.on{background:rgba(163,230,53,.16);border-color:var(--lime);color:#fff}
+  .demo-list{padding:10px;display:grid;gap:8px;max-height:420px;overflow-y:auto}
+  .demo-list::-webkit-scrollbar{width:6px}
+  .demo-list::-webkit-scrollbar-thumb{background:#283a24;border-radius:99px}
+  .sk{border:1px solid rgba(163,230,53,.14);border-radius:9px;padding:12px 14px;background:#0d120c;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;transition:.15s}
+  .sk:hover{border-color:rgba(163,230,53,.45);transform:translateX(2px)}
+  .sk .fic{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--lime);padding-top:2px}
+  .sk b{display:block;font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;color:#f0f9e4;margin-bottom:2px}
+  .sk span{display:block;font-size:12.5px;color:var(--mut);line-height:1.55}
+  .sk .skcat{font-family:'JetBrains Mono',monospace;font-size:9.5px;color:#b6d890;border:1px solid var(--line);padding:3px 7px;border-radius:4px;height:max-content;white-space:nowrap}
+  .demo-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:11px;color:#7f9274}
+  .demo-foot b{color:var(--lime)}
+  .empty{padding:26px;text-align:center;color:#6f8166;font-family:'JetBrains Mono',monospace;font-size:12px}
+  /* faq */
+  details{border:1px solid var(--line);border-radius:9px;background:rgba(17,22,15,.6);margin-bottom:8px;padding:0 16px}
+  summary{cursor:pointer;padding:13px 0;font-weight:600;font-size:14px;list-style:none;display:flex;justify-content:space-between;gap:8px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"[…]";color:var(--lime);font-family:'JetBrains Mono',monospace;font-size:12px}
+  details[open] summary::after{content:"[−]"}
+  details p{margin:0 0 14px;color:var(--mut);font-size:13px}
+  /* community */
+  #community .cbox{border:1px solid var(--line);border-radius:12px;padding:26px;background:linear-gradient(140deg,rgba(163,230,53,.1),rgba(74,222,128,.05) 55%,transparent);display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+  .clinks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .clink{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:7px;padding:10px 13px;font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:600;background:#0b100a;transition:.2s;color:#dcefc9}
+  .clink:hover{border-color:var(--lime);transform:translateY(-2px)}
+  .clink small{color:#6f8166;font-weight:400;font-size:10px}
+  .statusbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding:9px 16px;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#6f8166;background:#0a0d09}
+  .statusbar b{color:var(--lime);font-weight:500}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);background:#131c0f;border:1px solid rgba(163,230,53,.45);color:#eef5e6;padding:10px 18px;border-radius:8px;font-size:12.5px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media(max-width:900px){
+    .ide{grid-template-columns:1fr}
+    .tree{display:none}
+    .pane{padding:24px 20px 32px}
+    h1{font-size:42px}
+    .frow{grid-template-columns:1fr;gap:4px}
+    .frow .ftag{justify-self:start}
+    #community .cbox{grid-template-columns:1fr}
+    .clinks{grid-template-columns:1fr}
+  }
 </style>
-<link rel="canonical" href="https://zeeekh35k.github.io/nvidia-stock/">
-<meta name="robots" content="index,follow,max-image-preview:large">
-<meta property="og:type" content="website">
-<meta property="og:title" content="nvidia stock — NVDA RSI(14), SMA20/50 &amp; drawdown analyzer CLI">
-<meta property="og:description" content="nvidia stock analyzer: open-source Python CLI that computes NVDA price change, RSI(14), SMA20/50, max drawdown and 30-day momentum from bundled OHLCV data. Works on any OHLCV CSV.">
-<meta property="og:url" content="https://zeeekh35k.github.io/nvidia-stock/">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Nvidia Stock", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "url": "https://zeeekh35k.github.io/nvidia-stock/", "description": "nvidia stock analyzer: open-source Python CLI that computes NVDA price change, RSI(14), SMA20/50, max drawdown and 30-day momentum from bundled OHLCV data. Works on any OHLCV CSV.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "license": "https://opensource.org/licenses/MIT", "keywords": "nvidia stock, nasdaq, s&p 500, dow jones, hang seng index"}</script>
 </head>
 <body>
-<div class="wrap">
-  <nav>
-    <a class="brand" href="#top">NVDA<i>/</i>analyzer</a>
-    <div class="nr">
-      <a class="ic" href="https://t.me/yyexe" target="_blank" rel="noopener" aria-label="Telegram @yyexe" title="Telegram @yyexe">
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M21.94 3.3c.3-.1.6.2.5.5l-3.2 15.1c-.1.5-.6.7-1 .4l-4.6-3.4-2.4 2.3c-.3.3-.8.1-.8-.3v-4.3l8.9-8.1c.2-.2 0-.5-.3-.3l-10.9 6.8-4.3-1.4c-.7-.2-.7-.9 0-1.2L21.94 3.3z"/></svg>
+<nav>
+  <div class="wrap nav-in">
+    <div class="brand"><span class="lb">~/.agents</span>/skills</div>
+    <div class="socials">
+      <a class="pill" href="https://t.me/DHSpojia" target="_blank" rel="noopener">Group DHSpojia</a>
+      <a class="pill" href="https://t.me/YYshentou" target="_blank" rel="noopener">Channel YYshentou</a>
+      <a class="icon-btn" href="https://t.me/yyexe" target="_blank" rel="noopener" aria-label="Telegram @yyexe">
+        <svg viewBox="0 0 24 24"><path d="M9.04 15.47l-.38 5.34c.54 0 .78-.23 1.07-.51l2.57-2.47 5.33 3.91c.98.54 1.68.25 1.94-.9L23.5 3.6c.32-1.44-.52-2-1.45-1.65L1.6 9.6c-1.4.54-1.38 1.32-.24 1.67l5.24 1.64 12.17-7.67c.57-.37 1.09-.17.66.2L9.04 15.47z"/></svg>
       </a>
-      <button class="ic" id="discordBtn" type="button" title="Discord: yyexee (click to copy)" aria-label="Discord: yyexee (click to copy)">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><title>Discord: yyexee (click to copy)</title><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.25a18.3 18.3 0 0 0-5.48 0c-.17-.39-.41-.87-.63-1.25a.08.08 0 0 0-.08-.04c-1.71.3-3.35.81-4.89 1.52a.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06c0 .02.01.04.03.05a19.9 19.9 0 0 0 6 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11c-.65-.25-1.27-.55-1.87-.9a.08.08 0 0 1 0-.13l.37-.29a.07.07 0 0 1 .08-.01 14.2 14.2 0 0 0 12.06 0 .07.07 0 0 1 .08.01l.37.29a.08.08 0 0 1 0 .13c-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.84 19.84 0 0 0 6.01-3.03.08.08 0 0 0 .03-.05c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42 0-1.34.96-2.43 2.16-2.43 1.21 0 2.18 1.1 2.16 2.43 0 1.33-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.09-2.16-2.42 0-1.34.96-2.43 2.16-2.43 1.21 0 2.18 1.1 2.16 2.43 0 1.33-.95 2.42-2.16 2.42z"/></svg>
+      <button class="icon-btn" type="button" id="discordBtn" title="Discord: yyexee (click to copy)" aria-label="Discord yyexee">
+        <svg viewBox="0 0 24 24"><path d="M20.3 4.37A19.8 19.8 0 0 0 15.4 3c-.2.37-.44.87-.6 1.27a18.3 18.3 0 0 0-5.6 0c-.17-.4-.4-.9-.62-1.27a19.7 19.7 0 0 0-4.9 1.38C.5 9.1-.3 13.73.1 18.3a19.9 19.9 0 0 0 6 3.06c.5-.68.95-1.4 1.33-2.15-.73-.27-1.42-.6-2.08-1 .17-.13.34-.26.5-.4a14.2 14.2 0 0 0 12.2 0c.17.14.34.27.5.4-.66.4-1.36.73-2.09 1 .39.75.83 1.47 1.34 2.15a19.8 19.8 0 0 0 6-3.05c.48-5.3-.8-9.88-3.5-13.94zM8.2 15.6c-1.18 0-2.15-1.08-2.15-2.4s.95-2.4 2.15-2.4c1.2 0 2.17 1.08 2.15 2.4 0 1.32-.95 2.4-2.15 2.4zm7.6 0c-1.18 0-2.15-1.08-2.15-2.4s.95-2.4 2.15-2.4c1.2 0 2.17 1.08 2.15 2.4 0 1.32-.95 2.4-2.15 2.4z"/></svg>
       </button>
     </div>
-  </nav>
-
-  <section class="hero" style="padding-top:32px">
-    <div>
-      <span class="badge">NASDAQ: NVDA · OHLCV tear sheet</span>
-      <h1>nvidia stock<span>price · RSI 14 · SMA 20/50 · drawdown</span></h1>
-      <p class="lede">A complete NVDA read in one terminal command. The analyzer computes last close, 1-day and 30-day change, RSI(14), SMA20, SMA50 and max drawdown from bundled daily OHLCV data — and accepts any CSV with the same columns.</p>
-      <div class="cta"><a class="btn" href="#demo">Open the tear sheet</a><a class="btn g" href="#quickstart">Quick start</a></div>
-    </div>
-    <div class="gpu" aria-label="Bundled NVDA row">
-      <div class="gpuhead"><span>data/nvidia-stock.csv · NVDA</span><b>● LIVE READ</b></div>
-      <div class="price">$141.30</div>
-      <div class="up">▲ +2.10% today</div>
-      <div class="gpugrid">
-        <div><small>RSI 14</small><b>52.4</b></div>
-        <div><small>SMA 20</small><b>138.9</b></div>
-        <div><small>SMA 50</small><b>131.2</b></div>
-        <div><small>30d</small><b style="color:var(--acc2)">+4.8%</b></div>
-        <div><small>Max DD</small><b style="color:var(--dn)">-18.3%</b></div>
-        <div><small>Peers in CSV</small><b>10</b></div>
-      </div>
-    </div>
-  </section>
-
-  <div class="term" id="quickstart">
-    <div class="tbar"><i></i><i></i><i></i><span>bash — nvidia-stock</span></div>
-<pre><span class="c"># install and analyze</span>
-git clone https://github.com/zeeekh35k/nvidia-stock
-cd nvidia-stock
-pip install -r requirements.txt
-
-<span class="p">$</span> python -m nvidia_stock analyze
-<span class="c">NVDA 141.28 | RSI 52.4 | SMA20 138.9 | SMA50 131.2 | 30d +4.8% | max DD -18.3%</span></pre>
   </div>
+</nav>
 
-  <section>
-    <div class="sh"><h2>What it does</h2><span class="n">01 / CAPABILITIES</span></div>
-    <div class="cards">
-      <div class="card"><div class="bar">[ PRICE ]</div><h3>Last close &amp; change</h3><p>Last close, 1-day move and 30-day change pulled straight from the bundled OHLCV series — no live feed needed.</p></div>
-      <div class="card"><div class="bar">[ TECHNICALS ]</div><h3>RSI(14), SMA20, SMA50</h3><p>Classic momentum and trend readings computed in pure Python, so the math stays inspectable and reproducible.</p></div>
-      <div class="card"><div class="bar">[ RISK ]</div><h3>Max drawdown &amp; any CSV</h3><p>Peak-to-trough max drawdown, plus a --csv flag so the same command works on any ticker with matching columns.</p></div>
-    </div>
-  </section>
+<div class="wrap">
+  <div class="ide">
+    <aside class="tree" aria-hidden="true">
+      <div class="th">Explorer</div>
+      <a href="#top"><span class="fic">▾</span> .agents/</a>
+      <a class="sub" href="#what"><span class="fic">▾</span> skills/</a>
+      <a class="sub" href="#demo" style="padding-left:44px"><span class="fic">#</span> code/</a>
+      <a class="sub" href="#demo" style="padding-left:44px"><span class="fic">#</span> review/</a>
+      <a class="sub" href="#demo" style="padding-left:44px"><span class="fic">#</span> debug/</a>
+      <a class="sub" href="#demo" style="padding-left:44px"><span class="fic">#</span> release/</a>
+      <a href="#demo"><span class="fic">▾</span> filter.ts</a>
+      <a href="#faq"><span class="fic">▾</span> FAQ.md</a>
+      <a href="#community"><span class="fic">▾</span> COMMUNITY.md</a>
+      <div class="gap"></div>
+      <div class="tfoot">copy → paste → run<br>MIT · v3.2.0</div>
+    </aside>
 
-  <section id="demo" style="padding-top:20px">
-    <div class="sh"><h2>NVDA tear sheet — live demo</h2><span class="n">02 / READS data/nvidia-stock.csv</span></div>
-    <div class="demo">
-      <div class="dleft">
-        <div class="tabs" id="tabs">
-          <button class="tab on" data-k="rsi" type="button">RSI 14</button>
-          <button class="tab" data-k="sma20" type="button">SMA 20</button>
-          <button class="tab" data-k="sma50" type="button">SMA 50</button>
-          <button class="tab" data-k="dd" type="button">Max DD</button>
-        </div>
-        <div class="gauge">
-          <svg viewBox="0 0 200 200" aria-hidden="true">
-            <circle cx="100" cy="100" r="82" fill="none" stroke="#1b2713" stroke-width="14" stroke-linecap="round" stroke-dasharray="386 515"/>
-            <circle id="arc" cx="100" cy="100" r="82" fill="none" stroke="#76b900" stroke-width="14" stroke-linecap="round" stroke-dasharray="386 515" stroke-dashoffset="386"/>
-          </svg>
-          <div class="center"><div class="val" id="gVal">52.4</div><div class="lab" id="gLab">RSI (14)</div><div class="zone" id="gZone">Neutral · 30–70</div></div>
-        </div>
-        <div class="gnote" id="gNote"></div>
+    <div class="editor">
+      <div class="tabs" aria-hidden="true">
+        <span class="on">README.md</span><span>skills/</span><span>filter.ts</span><span>FAQ.md</span>
       </div>
-      <div class="dright">
-        <h3>Sample analyze output</h3>
-        <div class="sub">python -m nvidia_stock analyze</div>
-        <div class="metric"><span>Last close</span><b>141.28</b></div>
-        <div class="metric"><span>RSI(14)</span><b id="mRsi">52.4</b></div>
-        <div class="metric"><span>SMA20</span><b id="mSma20">138.9</b></div>
-        <div class="metric"><span>SMA50</span><b id="mSma50">131.2</b></div>
-        <div class="metric"><span>30-day change</span><b class="hl">+4.8%</b></div>
-        <div class="metric"><span>Max drawdown</span><b style="color:var(--dn)">-18.3%</b></div>
-        <div class="peers">
-          <div class="ptitle">Bundled peer snapshot · data/nvidia-stock.csv</div>
-          <div id="peers"></div>
-          <div class="peerinfo" id="peerInfo">Click a peer to compare its daily move with NVDA’s +2.1%.</div>
+      <div class="pane" id="top">
+        <div class="crumb">~/.agents › <b>skills</b> › README.md</div>
+        <span class="badge">v3.2.0 · copy-ready · .agents spec</span>
+        <h1><span class="kw">skills</span></h1>
+        <p class="sub">Skills for real engineers — straight from the .agents directory</p>
+        <p class="desc">An out-of-the-box collection of engineer skills, organized by scenario: drop them into your project's <span class="mono" style="color:var(--lime)">.agents/</span> directory and they just work — no prompt writing from scratch.</p>
+        <p class="fire">🔥 skills — the most practical engineer skill pack · 99.6% self-check</p>
+        <div class="cta">
+          <a class="btn btn-lime" href="#demo">Filter skills ↓</a>
+          <a class="btn btn-line" href="https://t.me/DHSpojia" target="_blank" rel="noopener">Get the beta in the group</a>
+        </div>
+        <div class="term">
+          <div class="term-bar"><span class="d"></span><span class="d"></span><span class="d"></span>&nbsp;skills · quick start</div>
+          <div class="term-body"><span class="c">$</span> git clone https://github.com/zeeekh35k/skills
+<span class="c">$</span> cd skills &amp;&amp; python -m skills scan
+<span class="ok">✓</span> .agents/skills/ found · 4 categories
+<span class="ok">✓</span> copy .agents/skills → your-repo/.agents/skills · done</div>
         </div>
       </div>
-      <div class="dfoot"><span>Gauge values: README sample output · Peer bars: CSV values</span><span>No network calls · computed in-browser</span></div>
+
+      <div class="pane sect" id="what" style="padding-top:30px">
+        <p class="kicker">What it does</p>
+        <h2>Four kinds of skill entries, copy and use</h2>
+        <p class="lead">A file-listing view of the core capabilities — each row is a skill unit you can copy.</p>
+        <div class="filelist">
+          <div class="frow"><span class="fname"><i>▤</i> engineer-skills</span><p>An out-of-the-box collection of engineer skills — no prompt-writing from scratch.</p><span class="ftag">collection</span></div>
+          <div class="frow"><span class="fname"><i>▤</i> .agents/ spec</span><p>Organized per the <span class="mono">.agents/</span> directory convention; copy into your repo and it works.</p><span class="ftag">copy-paste</span></div>
+          <div class="frow"><span class="fname"><i>▤</i> code / review / debug / release</span><p>Four scenario categories: writing code, code review, debugging, releasing.</p><span class="ftag">categories</span></div>
+          <div class="frow"><span class="fname"><i>▤</i> from real work</span><p>Continuously updated; all drawn from real engineering practice, nothing theoretical.</p><span class="ftag">updated</span></div>
+        </div>
+      </div>
+
+      <div class="pane sect" id="demo">
+        <p class="kicker">Live demo</p>
+        <h2>Skill filter</h2>
+        <p class="lead">Type a keyword or pick a category to filter the list live — demo data is filtered in the front end, no network.</p>
+        <div class="demo-box">
+          <div class="demo-tools">
+            <label class="search">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+              <input type="text" id="q" placeholder="Search skills: code / debug / release / test..." aria-label="Search skills" />
+            </label>
+            <div class="chips" id="chips">
+              <button type="button" class="chip on" data-cat="all">All</button>
+              <button type="button" class="chip" data-cat="code">Code</button>
+              <button type="button" class="chip" data-cat="review">Review</button>
+              <button type="button" class="chip" data-cat="debug">Debug</button>
+              <button type="button" class="chip" data-cat="release">Release</button>
+            </div>
+          </div>
+          <div class="demo-list" id="list"></div>
+          <div class="demo-foot">
+            <span>Showing <b id="shown">0</b> / <b id="total">0</b> skills</span>
+            <span>Directory: <b>.agents/skills/</b></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pane sect" id="faq">
+        <p class="kicker">FAQ</p>
+        <h2>Frequently asked questions</h2>
+        <details open><summary>What is skills?</summary><p>An engineer skills collection organized per the .agents directory convention — copy it into your repo and use it.</p></details>
+        <details><summary>How do I install it?</summary><p>Copy the .agents/skills directory from the repo into your project root; no extra dependencies.</p></details>
+        <details><summary>Which categories are included?</summary><p>Writing code, code review, debugging and releasing — continuously updated from real engineering practice.</p></details>
+        <details><summary>Is there a beta?</summary><p>Yes — free in the group; the Releases page is always the latest.</p></details>
+      </div>
+
+      <div class="pane sect" id="community">
+        <p class="kicker">Community</p>
+        <div class="cbox">
+          <div>
+            <h2 style="margin-bottom:8px">Contribute a skill with us</h2>
+            <p style="color:var(--mut);margin:0;font-size:13.5px;max-width:440px">Beta builds, changelogs and the skill submission flow are all in the group; the channel posts release notes.</p>
+          </div>
+          <div class="clinks">
+            <a class="clink" href="https://t.me/DHSpojia" target="_blank" rel="noopener">Group DHSpojia <small>join</small></a>
+            <a class="clink" href="https://t.me/YYshentou" target="_blank" rel="noopener">Channel YYshentou <small>channel</small></a>
+            <a class="clink" href="https://t.me/yyexe" target="_blank" rel="noopener">Telegram @yyexe <small>author</small></a>
+            <button class="clink" type="button" id="discordComm" style="cursor:pointer;font:inherit;color:#dcefc9;text-align:left">Discord yyexee <small>copy</small></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="statusbar">
+        <span>skills · MIT License · v3.2.0</span>
+        <span><b>Educational use only.</b></span>
+      </div>
     </div>
-  </section>
-
-  <section class="markets">
-    <div class="sh"><h2>Markets &amp; indices</h2><span class="n">03 / CONTEXT</span></div>
-    <p>Built for NVIDIA (NASDAQ: NVDA) and other Nasdaq names. The same OHLCV columns work for <strong>S&amp;P 500</strong> and <strong>Dow Jones Industrial Average</strong> components, and for <strong>Hang Seng Index</strong> constituents — swap the CSV and rerun.</p>
-    <div class="mchips"><span>Nasdaq · NVDA</span><span>S&amp;P 500</span><span>Dow Jones Industrial Average</span><span>Hang Seng Index</span><span>Nikkei 225</span></div>
-  </section>
-
-  <section class="faq">
-    <div class="sh"><h2>FAQ</h2><span class="n">04 / ANSWERS</span></div>
-    <details open><summary>How is the nvidia stock analysis computed?</summary><p>From a bundled daily OHLCV CSV: returns, RSI(14), SMA20/50 and drawdown are calculated by the Python CLI, and the page re-displays the sample output alongside the CSV peer snapshot.</p></details>
-    <details><summary>Can I use it on other tickers?</summary><p>Yes — pass --csv with a file that has the same OHLCV columns.</p></details>
-    <details><summary>What does the gauge show?</summary><p>It switches between the four headline metrics from the sample analyze run: RSI 52.4, SMA20 138.9, SMA50 131.2 and max drawdown -18.3%. The right-hand peer bars come from data/nvidia-stock.csv.</p></details>
-    <details><summary>Is this investment advice?</summary><p>No. Educational use only.</p></details>
-  </section>
-
-  <footer><span>Educational use only. Not investment advice.</span><code>python -m nvidia_stock analyze</code></footer>
+  </div>
 </div>
-<div id="toast" role="status" aria-live="polite"></div>
+<div class="toast" id="toast">Copied</div>
+
 <script>
 (function(){
-  var peers=[
-    {t:"NVDA",n:"NVIDIA",last:141.3,chg:2.1},
-    {t:"AMD",n:"AMD",last:158.2,chg:1.7},
-    {t:"AVGO",n:"Broadcom",last:232.1,chg:1.2},
-    {t:"TSM",n:"TSMC",last:198.0,chg:0.9},
-    {t:"MU",n:"Micron",last:112.4,chg:1.1},
-    {t:"QCOM",n:"Qualcomm",last:172.6,chg:0.4},
-    {t:"INTC",n:"Intel",last:22.8,chg:-1.2},
-    {t:"ARM",n:"Arm",last:138.9,chg:2.4},
-    {t:"MRVL",n:"Marvell",last:118.2,chg:1.0},
-    {t:"SMCI",n:"Super Micro",last:48.7,chg:-2.1}
+  var skills = [
+    { name:'code-write', cat:'code', catName:'Code', desc:'Add a feature per repo conventions: read the structure first, commit in small steps.' },
+    { name:'refactor-safe', cat:'code', catName:'Code', desc:'Refactoring with a test safety net: add regression tests before changing behavior.' },
+    { name:'test-first', cat:'code', catName:'Code', desc:'Write the failing test first, then implement; run the full regression before delivery.' },
+    { name:'code-review', cat:'review', catName:'Review', desc:'Review a diff in three layers: security, correctness, maintainability.' },
+    { name:'pr-audit', cat:'review', catName:'Review', desc:'Check that PR description, change scope and rollback plan are complete.' },
+    { name:'debug-trace', cat:'debug', catName:'Debug', desc:'Start from the stack trace and logs, build a minimal repro, then find the root cause.' },
+    { name:'bug-repro', cat:'debug', catName:'Debug', desc:'Narrow a vague symptom into a minimal repeatable case.' },
+    { name:'crash-triage', cat:'debug', catName:'Debug', desc:'Templates for crash-scene capture and bisection.' },
+    { name:'release-check', cat:'release', catName:'Release', desc:'Pre-release checklist: version, changelog, rollback command — verify each item.' },
+    { name:'deploy-verify', cat:'release', catName:'Release', desc:'Post-deploy smoke checks and monitoring confirmation steps.' }
   ];
-  var last=141.3, sma20=138.9, sma50=131.2;
-  var metrics={
-    rsi:{val:"52.4",lab:"RSI (14)",zone:"Neutral · 30–70",frac:0.524,note:"Sample RSI(14) reading sits mid-range: neither overbought (&gt;70) nor oversold (&lt;30).",color:"#76b900"},
-    sma20:{val:"138.9",lab:"SMA 20",zone:"Price above by "+((last/sma20-1)*100).toFixed(2)+"%",frac:0.486,note:"Last 141.3 vs SMA20 138.9 → +" + ((last/sma20-1)*100).toFixed(2) + "% above the 20-day average.",color:"#76b900"},
-    sma50:{val:"131.2",lab:"SMA 50",zone:"Price above by "+((last/sma50-1)*100).toFixed(2)+"%",frac:0.39,note:"Last 141.3 vs SMA50 131.2 → +" + ((last/sma50-1)*100).toFixed(2) + "% above the 50-day average.",color:"#b6ff3b"},
-    dd:{val:"-18.3%",lab:"Max drawdown",zone:"Peak-to-trough decline",frac:0.4575,note:"Worst peak-to-trough decline in the sample series: -18.3%. A drawdown is measured from a prior high, not a forecast.",color:"#ff5f6d"}
-  };
-  var arc=document.getElementById("arc");
-  var C=2*Math.PI*82;
-  var span=386; // 270deg of 2*pi*82 ≈ 386.4
-  function setArc(frac,color){
-    arc.style.stroke=color;
-    var v=span*frac;
-    arc.setAttribute("stroke-dasharray",v.toFixed(1)+" "+(C).toFixed(1));
-    arc.setAttribute("stroke-dashoffset","0");
-  }
-  function renderMetric(k){
-    var m=metrics[k];
-    document.getElementById("gVal").textContent=m.val;
-    document.getElementById("gLab").textContent=m.lab;
-    document.getElementById("gZone").textContent=m.zone;
-    document.getElementById("gZone").style.color=m.color;
-    document.getElementById("gNote").innerHTML=m.note;
-    setArc(m.frac,m.color);
-    document.getElementById("mRsi").classList.toggle("hl",k==="rsi");
-    document.getElementById("mSma20").classList.toggle("hl",k==="sma20");
-    document.getElementById("mSma50").classList.toggle("hl",k==="sma50");
-  }
-  document.querySelectorAll("#tabs .tab").forEach(function(btn){
-    btn.addEventListener("click",function(){
-      document.querySelectorAll("#tabs .tab").forEach(function(b){b.classList.remove("on");});
-      btn.classList.add("on");
-      renderMetric(btn.getAttribute("data-k"));
-    });
-  });
-  renderMetric("rsi");
+  var cat = 'all';
+  var q = '';
+  var list = document.getElementById('list');
+  var shown = document.getElementById('shown');
+  var total = document.getElementById('total');
+  total.textContent = skills.length;
+  var toast = document.getElementById('toast');
 
-  var maxChg=Math.max.apply(null,peers.map(function(p){return p.chg;}));
-  var pEl=document.getElementById("peers"), info=document.getElementById("peerInfo");
-  function renderPeers(sel){
-    pEl.innerHTML=peers.map(function(p){
-      var neg=p.chg<0;
-      var w=Math.abs(p.chg)/maxChg*100;
-      return '<div class="peer'+(p.t===sel?" sel":"")+'" data-t="'+p.t+'">'+
-        '<div class="tk">'+p.t+'</div>'+
-        '<div class="pb"><i class="'+(neg?"neg":"")+'" style="width:'+w.toFixed(1)+'%"></i></div>'+
-        '<div class="px">$'+p.last.toFixed(2)+'</div>'+
-        '<div class="pc'+(neg?" neg":"")+'">'+(p.chg>0?"+":"")+p.chg.toFixed(1)+'%</div>'+
-      '</div>';
-    }).join("");
-    pEl.querySelectorAll(".peer").forEach(function(row){
-      row.addEventListener("click",function(){
-        var t=row.getAttribute("data-t");
-        var p=peers.filter(function(x){return x.t===t;})[0];
-        var diff=(p.chg-2.1).toFixed(1);
-        info.textContent=t+" ("+p.n+") $"+p.last.toFixed(2)+" · "+(p.chg>0?"+":"")+p.chg.toFixed(1)+"% today · "+(p.t==="NVDA"?"same as NVDA baseline":(diff>0?"+":"")+diff+" pts vs NVDA’s +2.1%");
-        renderPeers(t);
-      });
-    });
+  function toastMsg(m){ toast.textContent = m; toast.classList.add('show'); setTimeout(function(){ toast.classList.remove('show'); }, 1600); }
+  function copyText(t){
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){ toastMsg('Copied: ' + t); }, function(){ fb(t); }); } else fb(t);
   }
-  renderPeers("NVDA");
-
-  var toast=document.getElementById("toast");
-  function showToast(m){toast.textContent=m;toast.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(function(){toast.classList.remove("show");},1700);}
-  document.getElementById("discordBtn").addEventListener("click",function(){
-    function done(){showToast("Copied Discord: yyexee");}
-    function fallback(){var ta=document.createElement("textarea");ta.value="yyexee";ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}ta.remove();done();}
-    try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText("yyexee").then(done,fallback);}else{fallback();}}catch(e){fallback();}
+  function fb(t){
+    var ta = document.createElement('textarea'); ta.value = t; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); toastMsg('Copied: ' + t); }catch(e){ toastMsg('Copy failed: ' + t); }
+    document.body.removeChild(ta);
+  }
+  function render(){
+    var kw = q.trim().toLowerCase();
+    var filtered = skills.filter(function(s){
+      var catOk = cat === 'all' || s.cat === cat;
+      var qOk = !kw || s.name.toLowerCase().indexOf(kw) >= 0 || s.desc.toLowerCase().indexOf(kw) >= 0 || s.catName.toLowerCase().indexOf(kw) >= 0;
+      return catOk && qOk;
+    });
+    list.innerHTML = '';
+    if(!filtered.length){
+      var em = document.createElement('div'); em.className = 'empty';
+      em.textContent = '// No matching skills — try another keyword';
+      list.appendChild(em);
+    }
+    filtered.forEach(function(s){
+      var el = document.createElement('div'); el.className = 'sk';
+      el.innerHTML = '<span class="fic">.md</span><div><b>.agents/skills/' + s.name + '.md</b><span>' + s.desc + '</span></div><span class="skcat">' + s.catName + '</span>';
+      el.addEventListener('click', function(){ copyText('.agents/skills/' + s.name + '.md'); });
+      el.style.cursor = 'pointer';
+      list.appendChild(el);
+    });
+    shown.textContent = filtered.length;
+  }
+  document.getElementById('q').addEventListener('input', function(e){ q = e.target.value; render(); });
+  document.getElementById('chips').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    [].forEach.call(document.querySelectorAll('#chips .chip'), function(x){ x.classList.toggle('on', x === b); });
+    cat = b.getAttribute('data-cat');
+    render();
   });
+  document.getElementById('discordBtn').addEventListener('click', function(){ copyText('yyexee'); toastMsg('Copied Discord: yyexee'); });
+  document.getElementById('discordComm').addEventListener('click', function(){ copyText('yyexee'); toastMsg('Copied Discord: yyexee'); });
+  render();
 })();
 </script>
-<div id="grp-pills" style="position:fixed;top:12px;right:16px;z-index:9999;display:flex;gap:8px;font-family:-apple-system,Segoe UI,sans-serif"><a href="https://t.me/DHSpojia" target="_blank" rel="noopener noreferrer" aria-label="Telegram group DHSpojia" style="display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;background:#26A5E4;color:#fff;font-size:12px;font-weight:700;text-decoration:none">群组 DHSpojia</a><a href="https://t.me/YYshentou" target="_blank" rel="noopener noreferrer" aria-label="Telegram channel YYshentou" style="display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;background:#0ea5e9;color:#fff;font-size:12px;font-weight:700;text-decoration:none">频道 YYshentou</a></div>
 </body>
 </html>

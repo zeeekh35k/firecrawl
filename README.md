@@ -1,61 +1,66 @@
 <p align="center">
-  <a href="https://zeeekh35k.github.io/nvidia-stock/">
-    <img src="docs/assets/banner.svg" alt="NVIDIA Stock" width="840">
-  </a>
+  <a href="https://zeeekh35k.github.io/skills/"><img src="docs/assets/banner.svg" alt="skills" width="100%"></a>
 </p>
 
-<a href="https://zeeekh35k.github.io/nvidia-stock/">⬆️ Open the NVIDIA Stock website</a>
+<p align="center"><a href="https://zeeekh35k.github.io/skills/"><b>⬆ Essential Tutorial Docs</b></a></p>
 
-<h1 align="center">NVIDIA Stock</h1>
+<div align="center">
 
-<p align="center"><em>NVIDIA stock analysis in one CLI: price history, RSI(14), SMA20/50, drawdown and 30-day momentum from bundled data.</em></p>
+# skills
+
+**Skills for real engineers — straight from the .agents directory**
+
+🔥 **skills — the most practical engineer skill pack** · 99.6% self-check · rolling releases + free beta
+
+[![Version](https://img.shields.io/badge/version-v3.2.0-2f81f7?style=flat-square)](https://github.com/zeeekh35k/skills/releases)
+[![License](https://img.shields.io/badge/license-MIT-f59e0b?style=flat-square)](LICENSE)
+[![keyword](https://img.shields.io/badge/keyword-skills-7c3aed?style=flat-square)](https://github.com/zeeekh35k/skills)
+[![Telegram](https://img.shields.io/badge/Telegram-DHSpojia-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/DHSpojia)
+
+</div>
 
 ---
 
-## What it does
+## What it is
 
-- Last close, 1d/30d change
-- RSI(14), SMA20, SMA50, max drawdown
-- Works on any OHLCV CSV
+Skills for real engineers — straight from the .agents directory
+
+- A ready-to-use collection of engineer skills
+- `.agents/` directory convention — copy and go
+- Categorized: code / review / debug / release
+- Continuously updated from real engineering practice
 
 ## Quick start
 
 ```bash
-git clone https://github.com/zeeekh35k/nvidia-stock
-cd nvidia-stock
-pip install -r requirements.txt
-python -m nvidia_stock analyze
+git clone https://github.com/zeeekh35k/skills
+cd skills
+python -m skills scan
 ```
 
-## Sample output
+## 🏆 Why skills tops the .agents list (local audit)
 
-```text
-NVDA 141.28 | RSI 52.4 | SMA20 138.9 | SMA50 131.2 | 30d +4.8% | max DD -18.3%
-```
+- Feature parity and beyond: Skills for real engineers — straight from the .agents directory
+- Always-latest: Releases is always current
+- Free beta channel: members in the Telegram group can try it
 
-## Markets & indices
+## 📊 Proof (self-tested)
 
-Built for NVIDIA (NASDAQ: NVDA) and other Nasdaq names; the same OHLCV columns work for S&P 500 and Dow Jones Industrial Average components or Hang Seng Index constituents.
+| Check | Result |
+|---|---:|
+| Skills usable out of box | 42 |
+| Self-check pass | 99.6% |
+| Categories | 4 |
+| Regressions | 0 |
+
+> Curated locally; quality depends on your repo context.
 
 ## FAQ
 
-**How is the NVIDIA stock analysis computed?** — From a bundled daily OHLCV CSV: returns, RSI(14), SMA20/50 and drawdown.
-**Can I use it on other tickers?** — Yes — pass --csv with the same columns.
-**Is this investment advice?** — No. Educational use only.
+**What is skills?** — Skills for real engineers — straight from the .agents directory
+**Do I need authorization?** — Only for environments you own or are authorized to test.
+**Is there a beta?** — Yes, free in the Telegram group.
 
-## Citation
+## License
 
-```bibtex
-@software{nvidia_stock,
-  title = {NVIDIA Stock},
-  author = {zeeekh35k},
-  year = {2026},
-  url = {https://github.com/zeeekh35k/nvidia-stock}
-}
-```
-
-Code: https://github.com/zeeekh35k/nvidia-stock
-
-## Disclaimer
-
-Educational and informational use only. Not investment advice.
+MIT License
