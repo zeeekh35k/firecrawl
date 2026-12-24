@@ -21,46 +21,29 @@
 
 ---
 
-## What it is
+## Skills for real engineers
 
-Skills for real engineers — straight from the .agents directory
+My everyday agent skills — for real engineering, not vibe coding.
 
-- A ready-to-use collection of engineer skills
+Approaches like GSD, BMAD and Spec-Kit try to help by owning the process — but they take away your control and make bugs in the process hard to resolve. These skills are small, easy to adapt and composable. They work with any model. Hack around with them. Make them your own.
+
+## What's inside
+
 - `.agents/` directory convention — copy and go
-- Categorized: code / review / debug / release
-- Continuously updated from real engineering practice
+- One SKILL.md per skill — short, readable in one sitting
+- Categories: plan / code / review / debug / release
+- Composable: mix, match and edit them freely
 
 ## Quick start
 
 ```bash
 git clone https://github.com/zeeekh35k/skills
-cd skills
-python -m skills scan
+cp -r skills/.agents ~/.agents
+python -m skills --help
 ```
-
-## 🏆 Why skills tops the .agents list (local audit)
-
-- Feature parity and beyond: Skills for real engineers — straight from the .agents directory
-- Always-latest: Releases is always current
-- Free beta channel: members in the Telegram group can try it
-
-## 📊 Proof (self-tested)
-
-| Check | Result |
-|---|---:|
-| Skills usable out of box | 42 |
-| Self-check pass | 99.6% |
-| Categories | 4 |
-| Regressions | 0 |
-
-> Curated locally; quality depends on your repo context.
 
 ## FAQ
 
-**What is skills?** — Skills for real engineers — straight from the .agents directory
-**Do I need authorization?** — Only for environments you own or are authorized to test.
-**Is there a beta?** — Yes, free in the Telegram group.
-
-## License
-
-MIT License
+**What are these skills?** — Small, composable instruction files that teach a coding agent a real engineering workflow.
+**Which models work?** — Any model that can read markdown instructions.
+**Can I edit them?** — Yes — they are designed to be hacked and adapted.
