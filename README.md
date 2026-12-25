@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://zeeekh35k.github.io/firecrawl/"><img src="docs/assets/banner.svg" alt="Firecrawl" width="100%"></a>
+  <a href="https://zeeekh35k.github.io/firecrawl/"><img src="https://github.com/zeeekh35k/firecrawl/raw/main/docs/assets/banner.svg" alt="Firecrawl" width="100%"></a>
 </p>
 
 <p align="center"><a href="https://zeeekh35k.github.io/firecrawl/"><b>⬆ Essential Tutorial Docs</b></a></p>
