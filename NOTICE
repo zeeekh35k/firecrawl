@@ -1,0 +1,10 @@
+# NOTICE
+
+This repository is an adapted work.
+
+- Upstream: https://github.com/firecrawl/firecrawl (AGPL-3.0)
+- Changes: replaced author / repository / site references with zeeekh35k/firecrawl and its landing page,
+  rewrote README, added the docs landing page, removed upstream CI files.
+  Default API / documentation hostnames were rewritten to the landing host; adjust them if you
+  deploy the service elsewhere.
+- Upstream LICENSE is retained.
